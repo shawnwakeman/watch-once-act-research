@@ -7,11 +7,13 @@
   release:       a fast, lasting fall in height = the object was dropped -> trajectory ends there
   smooth, then express in base_link (calibration) and relative to the start / the target
 
-Usage (after perceive.py, L0 = real Xtion depth):
-  python3 lift.py runs/pick_place/run01
-  python3 lift.py runs/bowl_drop/run02          # uses target_mask.png if perceive found one
+Usage (after perceive.py):
+  python3 lift.py runs/pick_place/run01                   # L0: the Xtion's real depth
+  python3 lift.py runs/bowl_drop/run02                    # uses target_mask.png if perceive found one
+  python3 lift.py runs/pick_place/run01 --source res160   # any other version: its depth
+        (levels/depth_anything.py), intrinsics + camera pose (<run>/<source>/camera.yaml)
 
-Writes runs/.../perception/xtion/:
+Writes runs/.../perception/<source>/:
   trajectory.npz   T_base (T,4,4) object pose in base_link; T_rel (T,4,4) relative to its
                    start pose; times (T,); n_used (T,); rms_mm (T,) Kabsch fit error
   trajectory.yaml  start / end position, displacement, rotation, fit quality, target centroid
@@ -23,6 +25,9 @@ from pathlib import Path
 import cv2
 import numpy as np
 import yaml
+
+DROP_TASKS = {"bowl_drop"}     # the only task where the object is let go mid-air (release cut)
+TARGET_MIN_GAP_M = 0.08        # a target this close to the moved object's start is that object
 
 # openni2 / rgbd_launch defaults, used only if the bag didn't carry the camera's own frames
 DEFAULT_LINK_TO_RGB = [0.0, -0.045, 0.0, 0.0, 0.0, 0.0, 1.0]
@@ -112,9 +117,10 @@ def smooth_poses(Rs, ts, half=2):
 
 def find_release(z, dt, fall_speed=0.5, min_drop=0.03, settle_s=0.5, start_speed=0.2):
     """The object was let go: a fast fall (> fall_speed m/s down) that lasts (the height
-    0.5 s later is > min_drop below where the fall started). A hand lowering the cube moves
-    ~0.05 m/s; a 10 cm free fall reaches ~1.4 m/s. Returns the last frame before the fall
-    started, or None."""
+    0.5 s later is > min_drop below where the fall started) and stays down for the rest of
+    the video (a dropped object isn't picked up again: a 'fall' it climbs back from is a
+    depth glitch mid-carry). A hand lowering the cube moves ~0.05 m/s; a 10 cm free fall
+    reaches ~1.4 m/s. Returns the last frame before the fall started, or None."""
     vz = np.convolve(np.gradient(z) / dt, np.ones(3) / 3, mode="same")
     settle = max(1, int(round(settle_s / dt)))
     for f in np.nonzero(vz < -fall_speed)[0]:
@@ -122,7 +128,10 @@ def find_release(z, dt, fall_speed=0.5, min_drop=0.03, settle_s=0.5, start_speed
         while s > 0 and vz[s - 1] < -start_speed:      # walk back to where the fall began
             s -= 1
         after = z[f + 1:f + 1 + settle]
-        if len(after) and np.median(after) < z[s] - min_drop:
+        rest = z[f + 1 + settle:]
+        rest = rest[np.isfinite(rest)]
+        stays_down = len(rest) == 0 or np.percentile(rest, 75) < z[s] - min_drop
+        if len(after) and np.median(after) < z[s] - min_drop and stays_down:
             return max(0, s - 2)              # 2-frame margin: still in the hand
     return None
 
@@ -134,6 +143,7 @@ def rot_deg(R):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("run_dir")
+    ap.add_argument("--source", default="xtion", help="xtion (L0) or a version name (l1, res160, mac, ...)")
     ap.add_argument("--min-points", type=int, default=6)
     ap.add_argument("--max-fit-mm", type=float, default=6.0,
                     help="frames with a worse Kabsch fit are treated as unreliable and interpolated")
@@ -144,26 +154,64 @@ def main():
     a = ap.parse_args()
 
     run = Path(a.run_dir)
-    pdir = run / "perception" / "xtion"
-    cam = yaml.safe_load((run / "xtion" / "camera.yaml").read_text())
-    K = np.array(cam["K"]).reshape(3, 3)
+    pdir = run / "perception" / a.source
+    if a.source == "xtion":                    # L0: real depth, the calibrated Xtion
+        cam = yaml.safe_load((run / "xtion" / "camera.yaml").read_text())
+        K = np.array(cam["K"]).reshape(3, 3)
+        D = np.zeros(5)                        # the Xtion's color image is used as is (L0 unchanged)
+        depth_files = sorted((run / "xtion" / "depth").glob("*.png"))
+        frame_t = np.genfromtxt(run / "xtion" / "frames.csv", delimiter=",", skip_header=1, ndmin=2)[:, 1]
+        T_bo = base_to_optical(cam)
+    else:                                      # another version: levels/ wrote these
+        vdir = run / a.source
+        if not (vdir / "camera.yaml").exists():
+            raise SystemExit(f"No {vdir}/camera.yaml (make_levels.py / camera_pose.py first)")
+        cam = yaml.safe_load((vdir / "camera.yaml").read_text())
+        K = np.array(cam["K"], float).reshape(3, 3)
+        D = np.array(cam.get("D", [0] * 5), float).ravel()
+        depth_files = sorted((vdir / "depth").glob("*.png"))
+        if not depth_files:
+            raise SystemExit(f"No depth in {vdir}/depth (run levels/depth_anything.py)")
+        frame_t = np.genfromtxt(vdir / "frames.csv", delimiter=",", skip_header=1, ndmin=2)[:, 1]
+        T_bo = np.array(cam["T_base_optical"], float)
+    # a handheld camera (camera_pose.py --moving) has a pose per frame
+    poses = np.load(run / a.source / "poses.npy") if a.source != "xtion" and (run / a.source / "poses.npy").exists() else None
+    if poses is not None:
+        T_bo = poses[0]
+        print(f"  moving camera: {len(poses)} per-frame poses")
+    img_w, img_h = int(cam.get("width", 640)), int(cam.get("height", 480))   # video size the tracks are in
     fx, fy, cx, cy = K[0, 0], K[1, 1], K[0, 2], K[1, 2]
+    has_dist = bool(np.any(np.abs(D) > 1e-9))
+
+    def backproject(u, v, Z):
+        """Pixels (as seen, lens distortion included) + depth -> optical-frame points."""
+        if has_dist:
+            n = cv2.undistortPoints(np.stack([u, v], 1).astype(np.float64)[:, None], K, D)[:, 0]
+            return np.stack([n[:, 0] * Z, n[:, 1] * Z, Z], 1)
+        return np.stack([(u - cx) * Z / fx, (v - cy) * Z / fy, Z], 1)
+
     trk = np.load(pdir / "tracks.npz")
     tracks, visible = trk["tracks"], trk["visible"]
-    T_frames, N = tracks.shape[:2]
-    depth_files = sorted((run / "xtion" / "depth").glob("*.png"))
-    frames_csv = np.genfromtxt(run / "xtion" / "frames.csv", delimiter=",", skip_header=1)
-    times = frames_csv[:T_frames, 1] - frames_csv[0, 1]
-    T_bo = base_to_optical(cam)
+    T_frames = min(len(tracks), len(depth_files), len(frame_t), len(poses) if poses is not None else 10 ** 9)
+    tracks, visible = tracks[:T_frames], visible[:T_frames]
+    N = tracks.shape[1]
+    times = frame_t[:T_frames] - frame_t[0]
 
     # 3D points per frame (camera optical frame), nan where hidden / no depth
     P = np.full((T_frames, N, 3), np.nan)
     for t in range(T_frames):
         d = cv2.imread(str(depth_files[t]), cv2.IMREAD_UNCHANGED)
         u, v = tracks[t, :, 0], tracks[t, :, 1]
-        Z = sample_depth(d, u, v)
+        if d.shape[:2] != (img_h, img_w):        # depth saved smaller than the video (levels/depth_anything.py)
+            sx, sy = d.shape[1] / img_w, d.shape[0] / img_h
+            Z = sample_depth(d, u * sx, v * sy, r=max(1, int(round(2 * sx))))
+        else:
+            Z = sample_depth(d, u, v)
         Z[~visible[t]] = np.nan
-        P[t] = np.stack([(u - cx) * Z / fx, (v - cy) * Z / fy, Z], 1)
+        P[t] = backproject(u, v, Z)
+        if poses is not None:              # into the frame-0 camera, so only the object moves
+            M = np.linalg.inv(poses[0]) @ poses[t]
+            P[t] = P[t] @ M[:3, :3].T + M[:3, 3]
     ok0 = ~np.isnan(P[0, :, 2])
     print(f"{run}: {T_frames} frames, {N} tracked points, {ok0.sum()} with depth in frame 0")
     if ok0.sum() < a.min_points:
@@ -189,7 +237,8 @@ def main():
     pos_raw = ((Rs @ c0) + tvec) @ R_bo.T + t_bo          # unsmoothed object position, base_link
     times_full, rms_full, z_full = times.copy(), rms.copy(), pos_raw[:, 2].copy()
     dt = float(np.median(np.diff(times)))
-    release = find_release(pos_raw[:, 2], dt)
+    task = run.resolve().parent.name                     # runs/<task>/<run>
+    release = find_release(pos_raw[:, 2], dt) if task in DROP_TASKS else None
     landed = None
     if release is not None:
         tail = slice(max(release + 1, T_frames - int(round(0.5 / dt))), T_frames)
@@ -253,7 +302,7 @@ def main():
     T_rel = np.linalg.inv(T_base[0]) @ T_base           # relative to the start pose
 
     summary = {
-        "run": str(run), "frames": int(T_frames), "duration_s": float(times[-1]),
+        "run": str(run), "source": a.source, "frames": int(T_frames), "duration_s": float(times[-1]),
         "start_base_m": [round(float(v), 4) for v in T_base[0, :3, 3]],
         "end_base_m": [round(float(v), 4) for v in T_base[-1, :3, 3]],
         "displacement_m": [round(float(v), 4) for v in T_base[-1, :3, 3] - T_base[0, :3, 3]],
@@ -274,16 +323,34 @@ def main():
     tmask = pdir / "target_mask.png"
     if tmask.exists():                                    # target centroid (frame 0) for two-object tasks
         m = cv2.imread(str(tmask), cv2.IMREAD_GRAYSCALE) > 0
+        # share of the moved object's frame-0 points that the target mask covers
+        v0 = visible[0] & np.all(np.isfinite(tracks[0]), 1)
+        iu = np.clip(np.round(tracks[0, v0, 0] * m.shape[1] / img_w).astype(int), 0, m.shape[1] - 1)
+        iv = np.clip(np.round(tracks[0, v0, 1] * m.shape[0] / img_h).astype(int), 0, m.shape[0] - 1)
+        on_object = float(m[iv, iu].mean()) if v0.any() else 0.0
         d0 = cv2.imread(str(depth_files[0]), cv2.IMREAD_UNCHANGED)
+        if m.shape != d0.shape[:2]:                       # depth saved smaller than the video
+            m = cv2.resize(m.astype(np.uint8), (d0.shape[1], d0.shape[0]), interpolation=cv2.INTER_NEAREST) > 0
+        sx, sy = d0.shape[1] / img_w, d0.shape[0] / img_h
         ys, xs = np.nonzero(m & (d0 > 0))
         if len(xs):
             Z = d0[ys, xs] / 1000.0
-            pc = np.stack([(xs - cx) * Z / fx, (ys - cy) * Z / fy, Z], 1)
+            # depth pixel -> video pixel (K is for the video size); unchanged when the sizes match
+            pc = backproject((xs + 0.5) / sx - 0.5, (ys + 0.5) / sy - 0.5, Z)
             tc = R_bo @ np.median(pc, 0) + t_bo
-            summary["target_centroid_base_m"] = [round(float(v), 4) for v in tc]
-            summary["end_minus_target_m"] = [round(float(v), 4) for v in T_base[-1, :3, 3] - tc]
-            if landed is not None:
-                summary["landed_minus_target_m"] = [round(float(v), 4) for v in landed - tc]
+            gap = float(np.hypot(*(tc[:2] - T_base[0, :2, 3])))
+            if on_object > 0.3 or gap < TARGET_MIN_GAP_M:
+                # the detector put the target on the object being moved: no target
+                why = (f"target mask covers {on_object:.0%} of the moved object's points, "
+                       f"centroid {gap * 100:.1f} cm from its start")
+                print(f"  target rejected: {why}")
+                summary["target_rejected"] = why
+            else:
+                summary["target_centroid_base_m"] = [round(float(v), 4) for v in tc]
+                summary["target_gap_from_start_cm"] = round(gap * 100, 1)
+                summary["end_minus_target_m"] = [round(float(v), 4) for v in T_base[-1, :3, 3] - tc]
+                if landed is not None:
+                    summary["landed_minus_target_m"] = [round(float(v), 4) for v in landed - tc]
 
     np.savez_compressed(pdir / "trajectory.npz", T_base=T_base, T_rel=T_rel, times=times,
                         n_used=n_used, rms_mm=rms, reliable=good)

@@ -3,3 +3,4 @@ __pycache__/
 build.log
 video-processing/raw/
 video-processing/runs/
+demos_degraded

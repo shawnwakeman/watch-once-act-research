@@ -6,6 +6,8 @@ Usage (Mac, perception venv, from video-processing/):
   python3 perception/run_all.py --task stack2      # one task
   python3 perception/run_all.py --force            # redo runs that already have results
   python3 perception/run_all.py --only-summary     # just rebuild the table
+  python3 perception/run_all.py --source res160    # another version (after levels/)
+  python3 perception/run_all.py --source all       # every version in levels/vlib.py, one after another
 
 Each run is processed in its own process (memory is freed between runs). A run that
 already has trajectory.yaml is skipped unless --force. Failures are logged and the
@@ -39,19 +41,27 @@ def run_one(run_dir, cfg, source, force, log):
     out = run_dir / "perception" / source
     if (out / "trajectory.yaml").exists() and not force:
         return "skipped (done)"
+    if (out / "FAILED.txt").exists() and not force:     # a failure is a result: not retried
+        return "skipped (failed before: " + (out / "FAILED.txt").read_text().strip()[:80] + ")"
     cmd = [sys.executable, str(HERE / "perceive.py"), str(run_dir), "--prompt", cfg["prompt"], "--source", source]
     if cfg.get("target"):
         cmd += ["--target", cfg["target"]]
-    steps = [cmd]
-    if source == "xtion":                      # lift.py needs real depth (L0); other levels come later
-        steps.append([sys.executable, str(HERE / "lift.py"), str(run_dir)])
+    if source != "xtion":
+        if not (run_dir / f"{source}.mp4").exists():
+            return f"FAILED: no {source}.mp4 (levels/make_levels.py, or prep_runs.py for filmed cameras)"
+        if not (run_dir / source / "depth").is_dir():
+            return f"FAILED: no {source}/depth (levels/depth_anything.py first)"
+    steps = [cmd, [sys.executable, str(HERE / "lift.py"), str(run_dir), "--source", source]]
     for c in steps:
         r = subprocess.run(c, capture_output=True, text=True)
         log.write(f"\n===== {' '.join(c)}\n{r.stdout}\n{r.stderr}\n")
         log.flush()
         if r.returncode != 0:
             last = (r.stderr.strip() or r.stdout.strip()).splitlines()[-1:] or ["?"]
+            out.mkdir(parents=True, exist_ok=True)
+            (out / "FAILED.txt").write_text(f"{Path(c[1]).name}: {last[0]}\n")
             return f"FAILED in {Path(c[1]).name}: {last[0][:120]}"
+    (out / "FAILED.txt").unlink(missing_ok=True)
     return "ok"
 
 
@@ -82,6 +92,11 @@ def summarize(root, source):
                     "disp_xy_cm": round(100 * float(np.hypot(dx, dy)), 1), "disp_z_cm": round(100 * dz, 1),
                     "path_cm": round(100 * t["path_length_m"], 1), "end_rot_deg": t["end_rotation_deg"],
                 })
+                if t.get("release_time_s") is not None:
+                    row["release_s"] = t["release_time_s"]
+                if "landed_minus_target_m" in t:
+                    lx, ly, _ = t["landed_minus_target_m"]
+                    row["landed_vs_target_xy_cm"] = round(100 * float(np.hypot(lx, ly)), 1)
                 if "end_minus_target_m" in t:
                     ex, ey, ez = t["end_minus_target_m"]
                     row.update({"end_vs_target_xy_cm": round(100 * float(np.hypot(ex, ey)), 1),
@@ -97,15 +112,31 @@ def main():
     ap.add_argument("--source", default="xtion")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only-summary", action="store_true")
+    ap.add_argument("--only", help="comma list of task/run to process, e.g. "
+                    "pick_place/run05,bowl_drop/run02 (default: every run)")
     a = ap.parse_args()
 
     root = Path(a.runs)
     results = Path("results")
     results.mkdir(exist_ok=True)
+    if a.source == "all":
+        sys.path.insert(0, str(HERE.parent / "levels"))
+        from vlib import VERSIONS
+        for v in VERSIONS:
+            print(f"\n######## {v}")
+            one_source(a, root, results, v)
+        return
+    one_source(a, root, results, a.source)
+
+
+def one_source(a, root, results, source):
+    a.source = source
     if not a.only_summary:
         with open(results / f"{a.source}_log.txt", "a") as log:
             for task in ([a.task] if a.task else sorted(TASKS)):
                 for run_dir in sorted((root / task).glob("run*")):
+                    if a.only and f"{task}/{run_dir.name}" not in a.only.split(","):
+                        continue
                     print(f"{task}/{run_dir.name} ... ", end="", flush=True)
                     print(run_one(run_dir, TASKS[task], a.source, a.force, log))
         print(f"(full output of every step: results/{a.source}_log.txt)")
@@ -120,11 +151,11 @@ def main():
         w.writeheader()
         w.writerows(rows)
     print(f"\nSummary: {path}")
-    print(f"{'task/run':22s} {'dino':>5s} {'vis':>5s} {'fit mm':>6s} {'pts':>4s} {'disp cm':>7s} {'rot':>5s} {'vs target cm':>12s}")
+    print(f"{'task/run':22s} {'dino':>5s} {'vis':>5s} {'fit mm':>6s} {'pts':>4s} {'disp cm':>7s} {'rot':>5s} {'vs target cm':>12s} {'release s':>9s}")
     for r in rows:
         print(f"{r['task'] + '/' + r['run']:22s} {r.get('dino_score', '-')!s:>5s} {r.get('visible_mean', '-')!s:>5s} "
               f"{r.get('fit_rms_mm', '-')!s:>6s} {r.get('points_used', '-')!s:>4s} {r.get('disp_xy_cm', '-')!s:>7s} "
-              f"{r.get('end_rot_deg', '-')!s:>5s} {r.get('end_vs_target_xy_cm', '-')!s:>12s}")
+              f"{r.get('end_rot_deg', '-')!s:>5s} {r.get('end_vs_target_xy_cm', '-')!s:>12s} {r.get('release_s', '-')!s:>9s}")
 
 
 if __name__ == "__main__":
