@@ -1194,8 +1194,8 @@ def main():
         robot.move_to(goal.x, goal.y, goal.z + pp.CUBE + 0.05 + pp.TIP)
         print("  above the end. Check by eye, then run without --hover-only.")
         return
-    if input(f"Follow the demo for {a.task}? [y/N] (gamepad RB = E-stop) ").strip().lower() != "y":
-        return
+    # if input(f"Follow the demo for {a.task}? [y/N] (gamepad RB = E-stop) ").strip().lower() != "y":
+    #     return
     arm = Arm(robot)
     if a.task == "slide_path":
         ok, entries = follow_push(robot, arm, cam, buf, a, grip, lim, plans, segs)
