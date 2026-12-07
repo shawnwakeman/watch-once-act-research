@@ -20,9 +20,13 @@ Usage (Mac, from video-processing/, after perception has run on every version):
       -> results/trial_plan.csv and results/trial_plan.txt (a checklist with one command per trial)
   python3 analysis/pick_trials.py --export ../demos_degraded
       -> demos_degraded/<version>/<task>/<run>/trajectory.yaml + .npz (+ the plan), for the lab PC
+--with-td adds the real-depth arm (levels/true_depth.py): shake/res/crf/occ with the Xtion's depth,
+and mac/ipad/phone with the Xtion's depth rendered into their view: 15 more versions x 4 tasks x
+3 spots = 180 trials, shuffled in with the others so session drift can't look like a depth effect.
 --by-task instead keeps all of a task's trials together (one setup per task, but stopping
 early leaves whole tasks undone).
-Make the plan ONCE, before the first degraded trial, and don't regenerate it after.
+Remaking the plan later (--force, e.g. to add --with-td) is safe: run_trials.py skips every trial
+already in trials.csv (matched by task + version + spot), so only the order of what's left changes.
 """
 import argparse
 import csv
@@ -79,6 +83,7 @@ def main():
     ap.add_argument("--spots", default="1,3,5")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--by-task", action="store_true", help="keep each task's trials together")
+    ap.add_argument("--with-td", action="store_true", help="add the real-depth versions (X_td, 15 of them)")
     ap.add_argument("--export", help="copy every runnable version's trajectory here (the plan must exist)")
     ap.add_argument("--force", action="store_true", help="overwrite an existing plan")
     a = ap.parse_args()
@@ -111,6 +116,12 @@ def main():
                          "before any degraded trial has been run)")
     spots = [int(s) for s in a.spots.split(",")]
     versions = [v for v in VERSIONS]               # the 16 degraded versions (L0 is not in VERSIONS)
+    level = {v: VERSIONS[v][0] for v in versions}
+    if a.with_td:                                  # the real-depth twins of the Xtion-based edits
+        for v in VERSIONS:
+            if v != "l1":                          # l1_td = L0's video re-encoded: offline noise floor only
+                versions.append(f"{v}_td")
+                level[f"{v}_td"] = VERSIONS[v][0] + "td"
     trials, missing = [], []
     recs = recordings(a.recording)
     for task in TASKS:
@@ -122,11 +133,11 @@ def main():
             if st == "not run yet":
                 missing.append(f"{task}/{v}")
             for s in spots:
-                trials.append({"task": task, "version": v, "level": VERSIONS[v][0], "spot": s, "status": st,
+                trials.append({"task": task, "version": v, "level": level[v], "spot": s, "status": st,
                                "recording": recs[task]})
     if missing:
         raise SystemExit(f"perception hasn't run for {len(missing)} task/version pairs (e.g. {', '.join(missing[:6])}) "
-                         "- run perception/run_all.py --source all first")
+                         "- run perception/run_all.py --source all first (and levels/true_depth.py for _td)")
     rng = random.Random(a.seed)
     if a.by_task:
         order = []

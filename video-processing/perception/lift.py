@@ -12,6 +12,12 @@ Usage (after perceive.py):
   python3 lift.py runs/bowl_drop/run02                    # uses target_mask.png if perceive found one
   python3 lift.py runs/pick_place/run01 --source res160   # any other version: its depth
         (levels/depth_anything.py), intrinsics + camera pose (<run>/<source>/camera.yaml)
+  python3 lift.py runs/pick_place/run01 --source res160 --true-depth
+        # the same tracks with the Xtion's real depth matched to that video
+        # (levels/true_depth.py) -> runs/.../perception/res160_td/
+  python3 lift.py runs/pick_place/run01 --source res160 --clean-tracks
+        # L0's tracks and target (mapped onto res160's image) with res160's own estimated depth
+        # -> runs/.../perception/res160_ct/  (what the property does through the depth alone)
 
 Writes runs/.../perception/<source>/:
   trajectory.npz   T_base (T,4,4) object pose in base_link; T_rel (T,4,4) relative to its
@@ -20,6 +26,8 @@ Writes runs/.../perception/<source>/:
   trajectory.png   top-down path (base_link x-y), height over time, fit error over time
 """
 import argparse
+import shutil
+import sys
 from pathlib import Path
 
 import cv2
@@ -151,10 +159,29 @@ def main():
                     help="end the trajectory once fewer than this fraction of points stay visible")
     ap.add_argument("--no-release-cut", action="store_true",
                     help="keep frames after a detected drop (by default the trajectory ends at the release)")
+    ap.add_argument("--true-depth", action="store_true",
+                    help="use the Xtion's real depth matched to this version's video (levels/true_depth.py) "
+                         "instead of its estimated depth; results go to perception/<source>_td")
+    ap.add_argument("--clean-tracks", action="store_true",
+                    help="use L0's tracks and target mask, mapped onto this version's image, with this "
+                         "version's own depth; results go to perception/<source>_ct")
     a = ap.parse_args()
 
     run = Path(a.run_dir)
-    pdir = run / "perception" / a.source
+    if (a.true_depth or a.clean_tracks) and a.source == "xtion":
+        raise SystemExit("--true-depth / --clean-tracks are for the other versions")
+    if a.true_depth and a.clean_tracks:
+        raise SystemExit("--true-depth with --clean-tracks is L0 again - use one of them")
+    pin = run / "perception" / ("xtion" if a.clean_tracks else a.source)   # tracks + target mask
+    suffix = "_td" if a.true_depth else "_ct" if a.clean_tracks else ""
+    pdir = run / "perception" / f"{a.source}{suffix}"                     # results
+    mapper = None
+    if a.clean_tracks:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "levels"))
+        from true_depth import TrueDepth
+        if a.source in ("mac", "phone", "ipad"):
+            raise SystemExit("--clean-tracks needs the version to share the Xtion's view (not a filmed camera)")
+        mapper = TrueDepth(run, a.source)
     if a.source == "xtion":                    # L0: real depth, the calibrated Xtion
         cam = yaml.safe_load((run / "xtion" / "camera.yaml").read_text())
         K = np.array(cam["K"]).reshape(3, 3)
@@ -162,6 +189,7 @@ def main():
         depth_files = sorted((run / "xtion" / "depth").glob("*.png"))
         frame_t = np.genfromtxt(run / "xtion" / "frames.csv", delimiter=",", skip_header=1, ndmin=2)[:, 1]
         T_bo = base_to_optical(cam)
+        depth_n, get_depth = len(depth_files), (lambda i: cv2.imread(str(depth_files[i]), cv2.IMREAD_UNCHANGED))
     else:                                      # another version: levels/ wrote these
         vdir = run / a.source
         if not (vdir / "camera.yaml").exists():
@@ -169,9 +197,18 @@ def main():
         cam = yaml.safe_load((vdir / "camera.yaml").read_text())
         K = np.array(cam["K"], float).reshape(3, 3)
         D = np.array(cam.get("D", [0] * 5), float).ravel()
-        depth_files = sorted((vdir / "depth").glob("*.png"))
-        if not depth_files:
-            raise SystemExit(f"No depth in {vdir}/depth (run levels/depth_anything.py)")
+        if a.true_depth:
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "levels"))
+            from true_depth import TrueDepth
+            td = TrueDepth(run, a.source)
+            depth_n, get_depth = td.n, td.frame
+            print(f"  real depth (Xtion) matched to {a.source}: {td.kind}")
+        else:
+            depth_files = sorted((vdir / "depth").glob("*.png"))
+            if not depth_files:
+                raise SystemExit(f"No depth in {vdir}/depth (run levels/depth_anything.py)")
+            depth_n, get_depth = (len(depth_files),
+                                  (lambda i: cv2.imread(str(depth_files[i]), cv2.IMREAD_UNCHANGED)))
         frame_t = np.genfromtxt(vdir / "frames.csv", delimiter=",", skip_header=1, ndmin=2)[:, 1]
         T_bo = np.array(cam["T_base_optical"], float)
     # a handheld camera (camera_pose.py --moving) has a pose per frame
@@ -190,9 +227,17 @@ def main():
             return np.stack([n[:, 0] * Z, n[:, 1] * Z, Z], 1)
         return np.stack([(u - cx) * Z / fx, (v - cy) * Z / fy, Z], 1)
 
-    trk = np.load(pdir / "tracks.npz")
+    trk = np.load(pin / "tracks.npz")
+    if mapper is not None:                               # L0's tracks, onto this version's image
+        trk = {"tracks": np.stack([mapper.map_points(i, p) for i, p in enumerate(trk["tracks"])]).astype(np.float32),
+               "visible": trk["visible"]}
+    if pdir != pin:                                      # the summary table reads these from the result folder
+        pdir.mkdir(parents=True, exist_ok=True)
+        for f in ("tracks.npz", "detections.json"):
+            if (pin / f).exists():
+                shutil.copy2(pin / f, pdir / f)
     tracks, visible = trk["tracks"], trk["visible"]
-    T_frames = min(len(tracks), len(depth_files), len(frame_t), len(poses) if poses is not None else 10 ** 9)
+    T_frames = min(len(tracks), depth_n, len(frame_t), len(poses) if poses is not None else 10 ** 9)
     tracks, visible = tracks[:T_frames], visible[:T_frames]
     N = tracks.shape[1]
     times = frame_t[:T_frames] - frame_t[0]
@@ -200,7 +245,7 @@ def main():
     # 3D points per frame (camera optical frame), nan where hidden / no depth
     P = np.full((T_frames, N, 3), np.nan)
     for t in range(T_frames):
-        d = cv2.imread(str(depth_files[t]), cv2.IMREAD_UNCHANGED)
+        d = get_depth(t)
         u, v = tracks[t, :, 0], tracks[t, :, 1]
         if d.shape[:2] != (img_h, img_w):        # depth saved smaller than the video (levels/depth_anything.py)
             sx, sy = d.shape[1] / img_w, d.shape[0] / img_h
@@ -302,7 +347,8 @@ def main():
     T_rel = np.linalg.inv(T_base[0]) @ T_base           # relative to the start pose
 
     summary = {
-        "run": str(run), "source": a.source, "frames": int(T_frames), "duration_s": float(times[-1]),
+        "run": str(run), "source": pdir.name, "depth": "xtion" if (a.true_depth or a.source == "xtion") else "estimated",
+        "frames": int(T_frames), "duration_s": float(times[-1]),
         "start_base_m": [round(float(v), 4) for v in T_base[0, :3, 3]],
         "end_base_m": [round(float(v), 4) for v in T_base[-1, :3, 3]],
         "displacement_m": [round(float(v), 4) for v in T_base[-1, :3, 3] - T_base[0, :3, 3]],
@@ -320,15 +366,17 @@ def main():
     }
     if landed is not None:
         summary["landed_base_m"] = [round(float(v), 4) for v in landed]
-    tmask = pdir / "target_mask.png"
+    tmask = pin / "target_mask.png"
     if tmask.exists():                                    # target centroid (frame 0) for two-object tasks
         m = cv2.imread(str(tmask), cv2.IMREAD_GRAYSCALE) > 0
+        if mapper is not None:
+            m = mapper.map_mask(m, 0)
         # share of the moved object's frame-0 points that the target mask covers
         v0 = visible[0] & np.all(np.isfinite(tracks[0]), 1)
         iu = np.clip(np.round(tracks[0, v0, 0] * m.shape[1] / img_w).astype(int), 0, m.shape[1] - 1)
         iv = np.clip(np.round(tracks[0, v0, 1] * m.shape[0] / img_h).astype(int), 0, m.shape[0] - 1)
         on_object = float(m[iv, iu].mean()) if v0.any() else 0.0
-        d0 = cv2.imread(str(depth_files[0]), cv2.IMREAD_UNCHANGED)
+        d0 = get_depth(0)
         if m.shape != d0.shape[:2]:                       # depth saved smaller than the video
             m = cv2.resize(m.astype(np.uint8), (d0.shape[1], d0.shape[0]), interpolation=cv2.INTER_NEAREST) > 0
         sx, sy = d0.shape[1] / img_w, d0.shape[0] / img_h

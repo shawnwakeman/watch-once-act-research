@@ -16,14 +16,24 @@ camera pose and intrinsics are the Xtion's (scaled for resN): a shaken or occlud
 is analysed as if it were a clean one from the same camera - the error that adds is
 what is being measured.
 
+Combinations (--combos): every mix of two or more properties at their middle level
+(occ25, shake2, res160, crf35) - 6 pairs, 4 triples, all four = 11 versions named like
+"shake2+res160". The edits are applied in the order a real camera would add them:
+occlusion (in the scene), shake, resolution, compression; each part uses the SAME seed as
+its single version, so "shake2+res160" has exactly shake2's wobble, shrunk like res160.
+
 Usage (Mac, from video-processing/):
   python3 levels/make_levels.py runs/*/run*                 # all versions, all runs
+  python3 levels/make_levels.py runs/*/run* --combos        # the 11 combinations
+  python3 levels/make_levels.py --list-combos               # their names, comma-separated
   python3 levels/make_levels.py runs/*/run* --only l1,res160
   python3 levels/make_levels.py runs/*/run* --force         # redo existing ones
 Then: python3 levels/depth_anything.py runs/*/run*
 """
 import argparse
+import itertools
 import math
+import re
 import zlib
 
 import cv2
@@ -37,6 +47,14 @@ CRF = {"crf28": 28, "crf35": 35, "crf45": 45}
 OCC = {"occ10": 0.10, "occ25": 0.25, "occ40": 0.40}
 ALL = ["l1", *SHAKE, *RES, *CRF, *OCC]
 PATCH_BGR = (90, 90, 90)
+COMBO_PARTS = ["occ25", "shake2", "res160", "crf35"]           # middle levels, in application order
+COMBOS = ["+".join(c) for k in (2, 3, 4) for c in itertools.combinations(COMBO_PARTS, k)]
+_ORDER = {"l": 0, "occ": 1, "shake": 2, "res": 3, "crf": 4}   # scene -> camera motion -> sensor -> encoder
+
+
+def parts_of(name):
+    """'occ25+shake2' -> ['occ25', 'shake2'] in the order the edits are applied."""
+    return sorted(name.split("+"), key=lambda p: _ORDER.get(re.match(r"[a-z]+", p).group(), 9))
 
 
 def rng_for(run, name):
@@ -92,15 +110,22 @@ def occlude(frames, t, rng, cov, boxes):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("runs", nargs="+")
+    ap.add_argument("runs", nargs="*")
     ap.add_argument("--only", help="comma list of versions (default: all)")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--combos", action="store_true", help="make the 11 combinations instead")
+    ap.add_argument("--list-combos", action="store_true", help="print the combination names and stop")
     a = ap.parse_args()
-    names = a.only.split(",") if a.only else ALL
-    bad = [n for n in names if n not in ALL]
+    if a.list_combos:
+        print(",".join(COMBOS))
+        return
+    if not a.runs:
+        raise SystemExit("give the runs, e.g. runs/*/run*")
+    names = COMBOS if a.combos else (a.only.split(",") if a.only else ALL)
+    bad = [n for n in names if n not in ALL and n not in COMBOS]
     if bad:
-        raise SystemExit(f"unknown version(s) {bad}; made here: {ALL}")
-    if any(n in CRF for n in names) and vlib._encoder() != "libx264":
+        raise SystemExit(f"unknown version(s) {bad}; made here: {ALL} and the combinations {COMBOS}")
+    if any(p in CRF for n in names for p in n.split("+")) and vlib._encoder() != "libx264":
         raise SystemExit("the compression versions need ffmpeg with libx264 (brew install ffmpeg)")
 
     for run in vlib.run_dirs(a.runs):
@@ -114,33 +139,50 @@ def main():
         K, D, size, T = vlib.xtion_camera(run)
         print(f"{run}: {len(frames)} frames -> {', '.join(todo)}")
         for n in todo:
-            rng = rng_for(run, n)
-            Kn, sz, crf = K, size, 12
-            if n == "l1":
-                out, how = frames, "Xtion RGB as is"
-            elif n in SHAKE:
-                deg, px = SHAKE[n]
-                out, how = shake(frames, t, rng, deg, px), f"shake RMS {deg} deg + {px} px"
-            elif n in RES:
-                w = RES[n]
-                h = int(round(w * size[1] / size[0]))
-                s = np.array([w / size[0], h / size[1]])
-                out = [cv2.resize(f, (w, h), interpolation=cv2.INTER_AREA) for f in frames]
-                Kn = K.copy()
-                Kn[0, 0], Kn[1, 1] = K[0, 0] * s[0], K[1, 1] * s[1]
-                Kn[0, 2], Kn[1, 2] = (K[0, 2] + 0.5) * s[0] - 0.5, (K[1, 2] + 0.5) * s[1] - 0.5
-                sz, how = (w, h), f"shrunk to {w}x{h}"
-            elif n in CRF:
-                out, crf, how = frames, CRF[n], f"H.264 crf {CRF[n]}"
-            else:
-                if not (run / "perception" / "xtion" / "tracks.npz").exists():
-                    print(f"  {n}: skipped - needs the L0 tracks (perceive.py on xtion) for the object's position")
-                    continue
-                out = occlude(frames, t, rng, OCC[n], object_boxes(run, len(frames)))
-                how = f"grey patch, {int(100 * OCC[n])}% of the object's box"
+            built = build(run, n, frames, t, K, size)
+            if built is None:
+                print(f"  {n}: skipped - needs the L0 tracks (perceive.py on xtion) for the object's position")
+                continue
+            out, Kn, sz, crf, how = built
             vlib.write_video(run / f"{n}.mp4", out, crf=crf)
             vlib.save_version(run, n, Kn, D, sz, T, times, how)
+            if "+" in n:                                  # vlib doesn't know the combinations' level
+                cy = run / n / "camera.yaml"
+                cy.write_text(cy.read_text().replace("level: '?'", "level: C", 1))
             print(f"  {n}: {how}")
+
+
+def build(run, n, frames, t, K, size):
+    """One version (single or combination): (frames, K, size, crf, how), or None if the
+    occlusion part has no L0 tracks to place its patch."""
+    out, Kn, sz, crf, hows = frames, K, size, 12, []
+    for p in parts_of(n):
+        rng = rng_for(run, p)                             # each part: the seed of its single version
+        if p == "l1":
+            hows.append("Xtion RGB as is")
+        elif p in OCC:
+            if not (run / "perception" / "xtion" / "tracks.npz").exists():
+                return None
+            out = occlude(out, t, rng, OCC[p], object_boxes(run, len(out)))
+            hows.append(f"grey patch, {int(100 * OCC[p])}% of the object's box")
+        elif p in SHAKE:
+            deg, px = SHAKE[p]
+            out = shake(out, t, rng, deg, px)
+            hows.append(f"shake RMS {deg} deg + {px} px")
+        elif p in RES:
+            w = RES[p]
+            h = int(round(w * sz[1] / sz[0]))
+            sc = np.array([w / sz[0], h / sz[1]])
+            out = [cv2.resize(f, (w, h), interpolation=cv2.INTER_AREA) for f in out]
+            K2 = Kn.copy()
+            K2[0, 0], K2[1, 1] = Kn[0, 0] * sc[0], Kn[1, 1] * sc[1]
+            K2[0, 2], K2[1, 2] = (Kn[0, 2] + 0.5) * sc[0] - 0.5, (Kn[1, 2] + 0.5) * sc[1] - 0.5
+            Kn, sz = K2, (w, h)
+            hows.append(f"shrunk to {w}x{h}")
+        elif p in CRF:
+            crf = CRF[p]
+            hows.append(f"H.264 crf {CRF[p]}")
+    return out, Kn, sz, crf, " + ".join(hows)
 
 
 if __name__ == "__main__":

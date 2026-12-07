@@ -109,7 +109,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--runs", default="runs")
     ap.add_argument("--task", choices=sorted(TASKS))
-    ap.add_argument("--source", default="xtion")
+    ap.add_argument("--source", default="xtion", help="xtion, a version, all (the 16), or combos (the 11)")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only-summary", action="store_true")
     ap.add_argument("--only", help="comma list of task/run to process, e.g. "
@@ -119,6 +119,13 @@ def main():
     root = Path(a.runs)
     results = Path("results")
     results.mkdir(exist_ok=True)
+    if a.source == "combos":                       # make_levels.py --combos
+        sys.path.insert(0, str(HERE.parent / "levels"))
+        from make_levels import COMBOS
+        for v in COMBOS:
+            print(f"\n######## {v}")
+            one_source(a, root, results, v)
+        return
     if a.source == "all":
         sys.path.insert(0, str(HERE.parent / "levels"))
         from vlib import VERSIONS

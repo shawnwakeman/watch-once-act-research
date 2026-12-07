@@ -1,0 +1,1365 @@
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/bowl_drop/run01 --prompt pink cube --source occ25+crf35 --target cardboard box
+runs/bowl_drop/run01 [occ25+crf35] on mps
+  226 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.73 box [485, 208, 523, 244]
+  SAM: mask 1043 px
+  DINO target: score 0.87
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/226
+    tracked to frame 96/226
+    tracked to frame 176/226
+  visible points: 100% on average, lowest 93% (frame 120)
+  -> runs/bowl_drop/run01/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:02:57.621000 61979 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 22709.82it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 9283.88it/s]
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 23686.64it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 22778.57it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/bowl_drop/run01 --source occ25+crf35
+runs/bowl_drop/run01: 226 frames, 100 tracked points, 100 with depth in frame 0
+run: runs/bowl_drop/run01
+source: occ25+crf35
+depth: estimated
+frames: 226
+duration_s: 7.540477991104126
+start_base_m:
+- -0.0508
+- 0.2367
+- -0.0039
+end_base_m:
+- 0.234
+- 0.375
+- 0.0256
+displacement_m:
+- 0.2848
+- 0.1383
+- 0.0295
+path_length_m: 1.2906
+end_rotation_deg: 49.3
+fit_rms_mm_median: 6.79
+fit_rms_mm_p95: 11.25
+frames_rejected_interpolated: 0
+points_used_median: 97
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+target_centroid_base_m:
+- 0.2138
+- 0.3175
+- -0.0199
+target_gap_from_start_cm: 27.7
+end_minus_target_m:
+- 0.0202
+- 0.0575
+- 0.0455
+
+-> runs/bowl_drop/run01/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/bowl_drop/run02 --prompt pink cube --source occ25+crf35 --target cardboard box
+runs/bowl_drop/run02 [occ25+crf35] on mps
+  256 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.75 box [487, 208, 524, 244]
+  SAM: mask 1016 px
+  DINO target: score 0.83
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/256
+    tracked to frame 96/256
+    tracked to frame 176/256
+    tracked to frame 256/256
+  visible points: 100% on average, lowest 97% (frame 83)
+  -> runs/bowl_drop/run02/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:03:47.889000 62144 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights:  75%|███████▍  | 731/978 [00:00<00:00, 7302.12it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 8541.11it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 7904.19it/s]
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 22817.07it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 23658.75it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/bowl_drop/run02 --source occ25+crf35
+runs/bowl_drop/run02: 256 frames, 100 tracked points, 100 with depth in frame 0
+  released at frame 199 (6.67 s), height 2.9 cm -> fell to -3.5 cm
+  object hidden / badly fitted after frame 198 of 200 (100% of points visible after) - trajectory ends there
+  26 of 199 frames unreliable (fit > 10.6 mm or too few points) - interpolated
+run: runs/bowl_drop/run02
+source: occ25+crf35
+depth: estimated
+frames: 199
+duration_s: 6.636573076248169
+start_base_m:
+- -0.0516
+- 0.2402
+- -0.0025
+end_base_m:
+- 0.1642
+- 0.1464
+- 0.04
+displacement_m:
+- 0.2157
+- -0.0938
+- 0.0425
+path_length_m: 1.5085
+end_rotation_deg: 59.4
+fit_rms_mm_median: 4.24
+fit_rms_mm_p95: 12.99
+frames_rejected_interpolated: 26
+points_used_median: 93
+frames_held_too_few_points: 0
+ended_early_at_frame: 198
+release_frame: 199
+release_time_s: 6.67
+trajectory_ends_at_release: true
+landed_base_m:
+- 0.2227
+- 0.3079
+- 0.0049
+target_centroid_base_m:
+- 0.2148
+- 0.3175
+- -0.0184
+target_gap_from_start_cm: 27.7
+end_minus_target_m:
+- -0.0506
+- -0.1711
+- 0.0584
+landed_minus_target_m:
+- 0.0079
+- -0.0097
+- 0.0233
+
+-> runs/bowl_drop/run02/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/bowl_drop/run03 --prompt pink cube --source occ25+crf35 --target cardboard box
+runs/bowl_drop/run03 [occ25+crf35] on mps
+  285 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.71 box [489, 208, 526, 245]
+  SAM: mask 1042 px
+  DINO target: score 0.85
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/285
+    tracked to frame 96/285
+    tracked to frame 176/285
+    tracked to frame 256/285
+  visible points: 100% on average, lowest 95% (frame 264)
+  -> runs/bowl_drop/run03/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:04:42.153000 62320 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights:  74%|███████▍  | 724/978 [00:00<00:00, 7211.64it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 8358.47it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 7628.39it/s]
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 25174.32it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 23929.13it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/bowl_drop/run03 --source occ25+crf35
+runs/bowl_drop/run03: 285 frames, 100 tracked points, 100 with depth in frame 0
+  released at frame 207 (6.94 s), height 9.0 cm -> fell to -2.4 cm
+run: runs/bowl_drop/run03
+source: occ25+crf35
+depth: estimated
+frames: 208
+duration_s: 6.93867301940918
+start_base_m:
+- -0.0599
+- 0.2343
+- -0.0072
+end_base_m:
+- 0.2114
+- 0.2726
+- 0.0893
+displacement_m:
+- 0.2714
+- 0.0383
+- 0.0965
+path_length_m: 0.9305
+end_rotation_deg: 51.6
+fit_rms_mm_median: 5.71
+fit_rms_mm_p95: 9.76
+frames_rejected_interpolated: 0
+points_used_median: 96
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: 207
+release_time_s: 6.939
+trajectory_ends_at_release: true
+landed_base_m:
+- 0.2291
+- 0.3463
+- -0.005
+target_centroid_base_m:
+- 0.2155
+- 0.3217
+- -0.0177
+target_gap_from_start_cm: 28.9
+end_minus_target_m:
+- -0.0041
+- -0.0491
+- 0.107
+landed_minus_target_m:
+- 0.0136
+- 0.0245
+- 0.0127
+
+-> runs/bowl_drop/run03/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/bowl_drop/run04 --prompt pink cube --source occ25+crf35 --target cardboard box
+runs/bowl_drop/run04 [occ25+crf35] on mps
+  245 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.74 box [489, 209, 525, 245]
+  SAM: mask 1009 px
+  DINO target: score 0.80
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/245
+    tracked to frame 96/245
+    tracked to frame 176/245
+    tracked to frame 245/245
+  visible points: 87% on average, lowest 30% (frame 201)
+  -> runs/bowl_drop/run04/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:05:44.842000 62620 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights:  74%|███████▍  | 724/978 [00:00<00:00, 7239.20it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 8602.49it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 7855.25it/s]
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 24996.83it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 24548.21it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/bowl_drop/run04 --source occ25+crf35
+runs/bowl_drop/run04: 245 frames, 100 tracked points, 100 with depth in frame 0
+  object hidden / badly fitted after frame 240 of 245 (46% of points visible after) - trajectory ends there
+  46 of 241 frames unreliable (fit > 18.7 mm or too few points) - interpolated
+run: runs/bowl_drop/run04
+source: occ25+crf35
+depth: estimated
+frames: 241
+duration_s: 8.04373812675476
+start_base_m:
+- -0.0423
+- 0.2542
+- 0.0046
+end_base_m:
+- 0.2799
+- 0.4547
+- 0.0456
+displacement_m:
+- 0.3221
+- 0.2005
+- 0.041
+path_length_m: 2.5995
+end_rotation_deg: 38.7
+fit_rms_mm_median: 7.41
+fit_rms_mm_p95: 12.37
+frames_rejected_interpolated: 46
+points_used_median: 95
+frames_held_too_few_points: 0
+ended_early_at_frame: 240
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+target_centroid_base_m:
+- 0.2205
+- 0.3221
+- -0.0169
+target_gap_from_start_cm: 27.1
+end_minus_target_m:
+- 0.0594
+- 0.1326
+- 0.0625
+
+-> runs/bowl_drop/run04/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/bowl_drop/run05 --prompt pink cube --source occ25+crf35 --target cardboard box
+runs/bowl_drop/run05 [occ25+crf35] on mps
+  260 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.72 box [484, 207, 521, 244]
+  SAM: mask 1032 px
+  DINO target: score 0.84
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/260
+    tracked to frame 96/260
+    tracked to frame 176/260
+    tracked to frame 256/260
+  visible points: 99% on average, lowest 78% (frame 227)
+  -> runs/bowl_drop/run05/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:06:38.641000 62809 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights:  77%|███████▋  | 756/978 [00:00<00:00, 7546.78it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 8788.95it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 9548.68it/s]
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 25875.90it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 23083.60it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/bowl_drop/run05 --source occ25+crf35
+runs/bowl_drop/run05: 260 frames, 100 tracked points, 100 with depth in frame 0
+  2 of 260 frames unreliable (fit > 20.9 mm or too few points) - interpolated
+run: runs/bowl_drop/run05
+source: occ25+crf35
+depth: estimated
+frames: 260
+duration_s: 8.680245876312256
+start_base_m:
+- -0.0433
+- 0.2415
+- 0.0005
+end_base_m:
+- 0.2796
+- 0.4214
+- 0.0332
+displacement_m:
+- 0.3229
+- 0.1799
+- 0.0326
+path_length_m: 2.1598
+end_rotation_deg: 45.3
+fit_rms_mm_median: 8.34
+fit_rms_mm_p95: 14.66
+frames_rejected_interpolated: 2
+points_used_median: 97
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+target_centroid_base_m:
+- 0.2135
+- 0.3128
+- -0.0219
+target_gap_from_start_cm: 26.6
+end_minus_target_m:
+- 0.0662
+- 0.1086
+- 0.0551
+
+-> runs/bowl_drop/run05/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/pick_place/run01 --prompt pink cube --source occ25+crf35
+runs/pick_place/run01 [occ25+crf35] on mps
+  300 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.81 box [496, 258, 539, 301]
+  SAM: mask 1390 px
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/300
+    tracked to frame 96/300
+    tracked to frame 176/300
+    tracked to frame 256/300
+  visible points: 97% on average, lowest 59% (frame 136)
+  -> runs/pick_place/run01/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:07:25.309000 62960 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights:  76%|███████▌  | 744/978 [00:00<00:00, 7432.49it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 8682.06it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 8030.70it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/pick_place/run01 --source occ25+crf35
+runs/pick_place/run01: 300 frames, 100 tracked points, 100 with depth in frame 0
+  13 of 300 frames unreliable (fit > 17.4 mm or too few points) - interpolated
+run: runs/pick_place/run01
+source: occ25+crf35
+depth: estimated
+frames: 300
+duration_s: 10.021452903747559
+start_base_m:
+- 0.017
+- 0.3711
+- -0.0059
+end_base_m:
+- 0.2314
+- 0.1647
+- -0.0101
+displacement_m:
+- 0.2144
+- -0.2065
+- -0.0043
+path_length_m: 1.2785
+end_rotation_deg: 14.2
+fit_rms_mm_median: 6.98
+fit_rms_mm_p95: 14.5
+frames_rejected_interpolated: 13
+points_used_median: 96
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+
+-> runs/pick_place/run01/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/pick_place/run02 --prompt pink cube --source occ25+crf35
+runs/pick_place/run02 [occ25+crf35] on mps
+  277 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.79 box [498, 257, 540, 300]
+  SAM: mask 1373 px
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/277
+    tracked to frame 96/277
+    tracked to frame 176/277
+    tracked to frame 256/277
+  visible points: 99% on average, lowest 91% (frame 154)
+  -> runs/pick_place/run02/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:08:16.445000 63278 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights:  75%|███████▌  | 734/978 [00:00<00:00, 7334.64it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 8771.67it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 7324.83it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/pick_place/run02 --source occ25+crf35
+runs/pick_place/run02: 277 frames, 100 tracked points, 100 with depth in frame 0
+  8 of 277 frames unreliable (fit > 11.5 mm or too few points) - interpolated
+run: runs/pick_place/run02
+source: occ25+crf35
+depth: estimated
+frames: 277
+duration_s: 9.249492883682251
+start_base_m:
+- 0.0169
+- 0.374
+- -0.0034
+end_base_m:
+- 0.2259
+- 0.1645
+- -0.0185
+displacement_m:
+- 0.2091
+- -0.2095
+- -0.0152
+path_length_m: 0.8453
+end_rotation_deg: 25.4
+fit_rms_mm_median: 4.61
+fit_rms_mm_p95: 10.68
+frames_rejected_interpolated: 8
+points_used_median: 93
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+
+-> runs/pick_place/run02/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/pick_place/run03 --prompt pink cube --source occ25+crf35
+runs/pick_place/run03 [occ25+crf35] on mps
+  286 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.81 box [498, 258, 541, 302]
+  SAM: mask 1430 px
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/286
+    tracked to frame 96/286
+    tracked to frame 176/286
+    tracked to frame 256/286
+  visible points: 100% on average, lowest 96% (frame 17)
+  -> runs/pick_place/run03/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:08:58.231000 63427 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights:  73%|███████▎  | 713/978 [00:00<00:00, 7122.31it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 8844.03it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 10060.59it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/pick_place/run03 --source occ25+crf35
+runs/pick_place/run03: 286 frames, 100 tracked points, 100 with depth in frame 0
+  16 of 286 frames unreliable (fit > 13.8 mm or too few points) - interpolated
+run: runs/pick_place/run03
+source: occ25+crf35
+depth: estimated
+frames: 286
+duration_s: 9.55167007446289
+start_base_m:
+- 0.015
+- 0.3741
+- -0.0049
+end_base_m:
+- 0.2253
+- 0.1644
+- -0.0078
+displacement_m:
+- 0.2103
+- -0.2098
+- -0.0029
+path_length_m: 0.8182
+end_rotation_deg: 13.6
+fit_rms_mm_median: 5.51
+fit_rms_mm_p95: 14.15
+frames_rejected_interpolated: 16
+points_used_median: 96
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+
+-> runs/pick_place/run03/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/pick_place/run04 --prompt pink cube --source occ25+crf35
+runs/pick_place/run04 [occ25+crf35] on mps
+  223 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.81 box [499, 256, 543, 303]
+  SAM: mask 1444 px
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/223
+    tracked to frame 96/223
+    tracked to frame 176/223
+  visible points: 100% on average, lowest 83% (frame 18)
+  -> runs/pick_place/run04/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:09:39.882000 63565 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 22280.08it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 26871.75it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/pick_place/run04 --source occ25+crf35
+runs/pick_place/run04: 223 frames, 100 tracked points, 100 with depth in frame 0
+  3 of 223 frames unreliable (fit > 16.2 mm or too few points) - interpolated
+run: runs/pick_place/run04
+source: occ25+crf35
+depth: estimated
+frames: 223
+duration_s: 7.437496900558472
+start_base_m:
+- 0.0158
+- 0.3769
+- -0.005
+end_base_m:
+- 0.219
+- 0.1584
+- -0.0048
+displacement_m:
+- 0.2032
+- -0.2185
+- 0.0002
+path_length_m: 0.7755
+end_rotation_deg: 46.2
+fit_rms_mm_median: 6.49
+fit_rms_mm_p95: 12.22
+frames_rejected_interpolated: 3
+points_used_median: 98
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+
+-> runs/pick_place/run04/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/pick_place/run05 --prompt pink cube --source occ25+crf35
+runs/pick_place/run05 [occ25+crf35] on mps
+  233 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.79 box [498, 258, 542, 301]
+  SAM: mask 1446 px
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/233
+    tracked to frame 96/233
+    tracked to frame 176/233
+    tracked to frame 233/233
+  visible points: 95% on average, lowest 70% (frame 120)
+  -> runs/pick_place/run05/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:10:14.138000 63672 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights:  79%|███████▉  | 771/978 [00:00<00:00, 7698.28it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 8935.66it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 10368.78it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/pick_place/run05 --source occ25+crf35
+runs/pick_place/run05: 233 frames, 100 tracked points, 100 with depth in frame 0
+  6 of 233 frames unreliable (fit > 16.0 mm or too few points) - interpolated
+run: runs/pick_place/run05
+source: occ25+crf35
+depth: estimated
+frames: 233
+duration_s: 7.77483606338501
+start_base_m:
+- 0.0182
+- 0.377
+- -0.0028
+end_base_m:
+- 0.2304
+- 0.1767
+- -0.0134
+displacement_m:
+- 0.2122
+- -0.2003
+- -0.0106
+path_length_m: 1.0529
+end_rotation_deg: 25.9
+fit_rms_mm_median: 6.41
+fit_rms_mm_p95: 13.61
+frames_rejected_interpolated: 6
+points_used_median: 89
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+
+-> runs/pick_place/run05/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/slide_path/run01 --prompt pink cube --source occ25+crf35
+runs/slide_path/run01 [occ25+crf35] on mps
+  281 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.76 box [433, 210, 466, 246]
+  SAM: mask 980 px
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/281
+    tracked to frame 96/281
+    tracked to frame 176/281
+    tracked to frame 256/281
+  visible points: 100% on average, lowest 94% (frame 182)
+  -> runs/slide_path/run01/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:10:50.141000 63787 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 21934.11it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 27767.48it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/slide_path/run01 --source occ25+crf35
+runs/slide_path/run01: 281 frames, 100 tracked points, 100 with depth in frame 0
+run: runs/slide_path/run01
+source: occ25+crf35
+depth: estimated
+frames: 281
+duration_s: 9.38401985168457
+start_base_m:
+- 0.0379
+- 0.2207
+- 0.0009
+end_base_m:
+- 0.2102
+- 0.4089
+- 0.0017
+displacement_m:
+- 0.1723
+- 0.1883
+- 0.0008
+path_length_m: 0.5606
+end_rotation_deg: 19.4
+fit_rms_mm_median: 3.59
+fit_rms_mm_p95: 8.04
+frames_rejected_interpolated: 0
+points_used_median: 99
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+
+-> runs/slide_path/run01/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/slide_path/run02 --prompt pink cube --source occ25+crf35
+runs/slide_path/run02 [occ25+crf35] on mps
+  269 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.77 box [432, 210, 465, 246]
+  SAM: mask 975 px
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/269
+    tracked to frame 96/269
+    tracked to frame 176/269
+    tracked to frame 256/269
+  visible points: 100% on average, lowest 98% (frame 56)
+  -> runs/slide_path/run02/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:11:31.772000 63922 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights:  83%|████████▎ | 809/978 [00:00<00:00, 8076.93it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 8845.48it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 9802.69it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/slide_path/run02 --source occ25+crf35
+runs/slide_path/run02: 269 frames, 100 tracked points, 100 with depth in frame 0
+run: runs/slide_path/run02
+source: occ25+crf35
+depth: estimated
+frames: 269
+duration_s: 8.981296062469482
+start_base_m:
+- 0.0395
+- 0.2193
+- 0.0
+end_base_m:
+- 0.2082
+- 0.4066
+- -0.0043
+displacement_m:
+- 0.1687
+- 0.1873
+- -0.0043
+path_length_m: 0.5537
+end_rotation_deg: 10.8
+fit_rms_mm_median: 5.86
+fit_rms_mm_p95: 7.67
+frames_rejected_interpolated: 0
+points_used_median: 99
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+
+-> runs/slide_path/run02/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/slide_path/run03 --prompt pink cube --source occ25+crf35
+runs/slide_path/run03 [occ25+crf35] on mps
+  261 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.76 box [433, 209, 466, 246]
+  SAM: mask 972 px
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/261
+    tracked to frame 96/261
+    tracked to frame 176/261
+    tracked to frame 256/261
+  visible points: 100% on average, lowest 98% (frame 168)
+  -> runs/slide_path/run03/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:12:14.007000 64056 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights:  77%|███████▋  | 749/978 [00:00<00:00, 7484.55it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 9020.33it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 9663.73it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/slide_path/run03 --source occ25+crf35
+runs/slide_path/run03: 261 frames, 100 tracked points, 100 with depth in frame 0
+run: runs/slide_path/run03
+source: occ25+crf35
+depth: estimated
+frames: 261
+duration_s: 8.713641166687012
+start_base_m:
+- 0.0384
+- 0.2213
+- 0.0015
+end_base_m:
+- 0.2091
+- 0.4101
+- -0.0024
+displacement_m:
+- 0.1707
+- 0.1888
+- -0.0039
+path_length_m: 0.4985
+end_rotation_deg: 10.0
+fit_rms_mm_median: 3.4
+fit_rms_mm_p95: 4.99
+frames_rejected_interpolated: 0
+points_used_median: 98
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+
+-> runs/slide_path/run03/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/slide_path/run04 --prompt pink cube --source occ25+crf35
+runs/slide_path/run04 [occ25+crf35] on mps
+  308 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.76 box [435, 210, 469, 247]
+  SAM: mask 962 px
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/308
+    tracked to frame 96/308
+    tracked to frame 176/308
+    tracked to frame 256/308
+  visible points: 100% on average, lowest 79% (frame 13)
+  -> runs/slide_path/run04/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:12:54.956000 64186 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights:  80%|███████▉  | 782/978 [00:00<00:00, 7805.25it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 9112.24it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 26186.25it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/slide_path/run04 --source occ25+crf35
+runs/slide_path/run04: 308 frames, 100 tracked points, 100 with depth in frame 0
+run: runs/slide_path/run04
+source: occ25+crf35
+depth: estimated
+frames: 308
+duration_s: 10.288149118423462
+start_base_m:
+- 0.0376
+- 0.2255
+- 0.0015
+end_base_m:
+- 0.211
+- 0.4132
+- -0.0089
+displacement_m:
+- 0.1734
+- 0.1877
+- -0.0104
+path_length_m: 0.5819
+end_rotation_deg: 19.0
+fit_rms_mm_median: 3.9
+fit_rms_mm_p95: 5.77
+frames_rejected_interpolated: 0
+points_used_median: 98
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+
+-> runs/slide_path/run04/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/slide_path/run05 --prompt pink cube --source occ25+crf35
+runs/slide_path/run05 [occ25+crf35] on mps
+  264 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.77 box [433, 209, 465, 245]
+  SAM: mask 970 px
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/264
+    tracked to frame 96/264
+    tracked to frame 176/264
+    tracked to frame 256/264
+  visible points: 100% on average, lowest 92% (frame 17)
+  -> runs/slide_path/run05/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:13:41.210000 64342 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights:  77%|███████▋  | 756/978 [00:00<00:00, 7544.63it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 8850.77it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 9764.83it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/slide_path/run05 --source occ25+crf35
+runs/slide_path/run05: 264 frames, 100 tracked points, 100 with depth in frame 0
+run: runs/slide_path/run05
+source: occ25+crf35
+depth: estimated
+frames: 264
+duration_s: 8.814436197280884
+start_base_m:
+- 0.0369
+- 0.2141
+- -0.0024
+end_base_m:
+- 0.2076
+- 0.4021
+- 0.0055
+displacement_m:
+- 0.1707
+- 0.188
+- 0.0078
+path_length_m: 0.5382
+end_rotation_deg: 41.7
+fit_rms_mm_median: 5.07
+fit_rms_mm_p95: 7.15
+frames_rejected_interpolated: 0
+points_used_median: 100
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+
+-> runs/slide_path/run05/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/stack2/run01 --prompt pink cube --source occ25+crf35 --target grey block
+runs/stack2/run01 [occ25+crf35] on mps
+  306 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.79 box [498, 257, 540, 299]
+  SAM: mask 1341 px
+  DINO target: score 0.51
+  tracking 99 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/306
+    tracked to frame 96/306
+    tracked to frame 176/306
+    tracked to frame 256/306
+  visible points: 100% on average, lowest 94% (frame 47)
+  -> runs/stack2/run01/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:14:23.105000 64474 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights:  71%|███████▏  | 698/978 [00:00<00:00, 6979.24it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 8267.47it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 25839.46it/s]
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 25812.24it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 24043.15it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/stack2/run01 --source occ25+crf35
+runs/stack2/run01: 306 frames, 99 tracked points, 99 with depth in frame 0
+  3 of 306 frames unreliable (fit > 18.7 mm or too few points) - interpolated
+run: runs/stack2/run01
+source: occ25+crf35
+depth: estimated
+frames: 306
+duration_s: 10.221730947494507
+start_base_m:
+- 0.0141
+- 0.3715
+- -0.0061
+end_base_m:
+- 0.2256
+- 0.1685
+- 0.0266
+displacement_m:
+- 0.2115
+- -0.203
+- 0.0326
+path_length_m: 1.2153
+end_rotation_deg: 6.7
+fit_rms_mm_median: 7.47
+fit_rms_mm_p95: 13.62
+frames_rejected_interpolated: 3
+points_used_median: 98
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+target_centroid_base_m:
+- 0.2246
+- 0.1717
+- -0.007
+target_gap_from_start_cm: 29.0
+end_minus_target_m:
+- 0.001
+- -0.0033
+- 0.0336
+
+-> runs/stack2/run01/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/stack2/run02 --prompt pink cube --source occ25+crf35 --target grey block
+runs/stack2/run02 [occ25+crf35] on mps
+  291 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.78 box [499, 258, 540, 301]
+  SAM: mask 1410 px
+  DINO target: score 0.51
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/291
+    tracked to frame 96/291
+    tracked to frame 176/291
+    tracked to frame 256/291
+  visible points: 100% on average, lowest 98% (frame 34)
+  -> runs/stack2/run02/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:15:14.159000 64640 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights:  74%|███████▍  | 727/978 [00:00<00:00, 7255.99it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 8731.75it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 7597.72it/s]
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 24310.34it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 24031.74it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/stack2/run02 --source occ25+crf35
+runs/stack2/run02: 291 frames, 100 tracked points, 100 with depth in frame 0
+  5 of 291 frames unreliable (fit > 14.1 mm or too few points) - interpolated
+run: runs/stack2/run02
+source: occ25+crf35
+depth: estimated
+frames: 291
+duration_s: 9.71941089630127
+start_base_m:
+- 0.0212
+- 0.3807
+- -0.0005
+end_base_m:
+- 0.2272
+- 0.1672
+- 0.0249
+displacement_m:
+- 0.206
+- -0.2136
+- 0.0254
+path_length_m: 1.3465
+end_rotation_deg: 14.9
+fit_rms_mm_median: 5.63
+fit_rms_mm_p95: 9.88
+frames_rejected_interpolated: 5
+points_used_median: 97
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+target_centroid_base_m:
+- 0.2292
+- 0.1757
+- -0.0059
+target_gap_from_start_cm: 29.2
+end_minus_target_m:
+- -0.002
+- -0.0085
+- 0.0308
+
+-> runs/stack2/run02/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/stack2/run03 --prompt pink cube --source occ25+crf35 --target grey block
+runs/stack2/run03 [occ25+crf35] on mps
+  207 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.80 box [499, 258, 542, 301]
+  SAM: mask 1429 px
+  DINO target: score 0.60
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/207
+    tracked to frame 96/207
+    tracked to frame 176/207
+  visible points: 99% on average, lowest 84% (frame 21)
+  -> runs/stack2/run03/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:16:03.592000 64802 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights:  80%|████████  | 787/978 [00:00<00:00, 7854.91it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 8807.40it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 27339.20it/s]
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 24926.04it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 23481.58it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/stack2/run03 --source occ25+crf35
+runs/stack2/run03: 207 frames, 100 tracked points, 100 with depth in frame 0
+  3 of 207 frames unreliable (fit > 15.5 mm or too few points) - interpolated
+run: runs/stack2/run03
+source: occ25+crf35
+depth: estimated
+frames: 207
+duration_s: 6.903203964233398
+start_base_m:
+- 0.0174
+- 0.3776
+- -0.0027
+end_base_m:
+- 0.2271
+- 0.1722
+- 0.038
+displacement_m:
+- 0.2097
+- -0.2054
+- 0.0407
+path_length_m: 1.0454
+end_rotation_deg: 16.7
+fit_rms_mm_median: 6.2
+fit_rms_mm_p95: 9.11
+frames_rejected_interpolated: 3
+points_used_median: 98
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+target_centroid_base_m:
+- 0.2274
+- 0.1744
+- -0.0069
+target_gap_from_start_cm: 29.2
+end_minus_target_m:
+- -0.0003
+- -0.0022
+- 0.0449
+
+-> runs/stack2/run03/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/stack2/run04 --prompt pink cube --source occ25+crf35 --target grey block
+runs/stack2/run04 [occ25+crf35] on mps
+  215 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.80 box [499, 258, 541, 302]
+  SAM: mask 1439 px
+  DINO target: score 0.50
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/215
+    tracked to frame 96/215
+    tracked to frame 176/215
+  visible points: 100% on average, lowest 99% (frame 49)
+  -> runs/stack2/run04/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:16:41.245000 64958 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights:  81%|████████  | 788/978 [00:00<00:00, 7875.43it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 8930.85it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 26118.74it/s]
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 26823.10it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 23876.64it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/stack2/run04 --source occ25+crf35
+runs/stack2/run04: 215 frames, 100 tracked points, 100 with depth in frame 0
+  3 of 215 frames unreliable (fit > 15.3 mm or too few points) - interpolated
+run: runs/stack2/run04
+source: occ25+crf35
+depth: estimated
+frames: 215
+duration_s: 7.172106981277466
+start_base_m:
+- 0.0136
+- 0.3731
+- -0.0068
+end_base_m:
+- 0.2197
+- 0.1682
+- 0.031
+displacement_m:
+- 0.2061
+- -0.205
+- 0.0378
+path_length_m: 1.0529
+end_rotation_deg: 30.4
+fit_rms_mm_median: 6.14
+fit_rms_mm_p95: 10.98
+frames_rejected_interpolated: 3
+points_used_median: 98
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+target_centroid_base_m:
+- 0.4596
+- 0.0803
+- 0.0061
+target_gap_from_start_cm: 53.4
+end_minus_target_m:
+- -0.2399
+- 0.0878
+- 0.0248
+
+-> runs/stack2/run04/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/perceive.py runs/stack2/run05 --prompt pink cube --source occ25+crf35 --target grey block
+runs/stack2/run05 [occ25+crf35] on mps
+  247 frames, 640x480 (scale 1.00 of 640x480)
+  DINO: 'pink cube' score 0.81 box [498, 259, 540, 301]
+  SAM: mask 1421 px
+  DINO target: score 0.52
+  tracking 100 points with CoTracker3 (online, windowed) ...
+    tracked to frame 16/247
+    tracked to frame 96/247
+    tracked to frame 176/247
+    tracked to frame 247/247
+  visible points: 99% on average, lowest 82% (frame 15)
+  -> runs/stack2/run05/perception/occ25+crf35/  (watch overlay.mp4)
+
+W1205 02:17:20.337000 65090 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 21227.09it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 27266.75it/s]
+
+Loading weights:   0%|          | 0/978 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 978/978 [00:00<00:00, 24819.12it/s]
+
+Loading weights:   0%|          | 0/314 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 314/314 [00:00<00:00, 20014.16it/s]
+Using cache found in /Users/shawnwakeman/.cache/torch/hub/facebookresearch_co-tracker_main
+
+
+===== /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/.venv-perc/bin/python3 /Users/shawnwakeman/Documents/Projects/Robotics/Robotics Resarch Project/Root/watch-once-act-research/video-processing/perception/lift.py runs/stack2/run05 --source occ25+crf35
+runs/stack2/run05: 247 frames, 100 tracked points, 100 with depth in frame 0
+  4 of 247 frames unreliable (fit > 12.5 mm or too few points) - interpolated
+run: runs/stack2/run05
+source: occ25+crf35
+depth: estimated
+frames: 247
+duration_s: 8.24464201927185
+start_base_m:
+- 0.0217
+- 0.38
+- -0.0016
+end_base_m:
+- 0.2263
+- 0.181
+- 0.0243
+displacement_m:
+- 0.2046
+- -0.199
+- 0.026
+path_length_m: 1.042
+end_rotation_deg: 35.8
+fit_rms_mm_median: 4.98
+fit_rms_mm_p95: 9.92
+frames_rejected_interpolated: 4
+points_used_median: 94
+frames_held_too_few_points: 0
+ended_early_at_frame: null
+release_frame: null
+release_time_s: null
+trajectory_ends_at_release: false
+target_centroid_base_m:
+- 0.227
+- 0.17
+- -0.0094
+target_gap_from_start_cm: 29.4
+end_minus_target_m:
+- -0.0007
+- 0.011
+- 0.0337
+
+-> runs/stack2/run05/perception/occ25+crf35/trajectory.npz, .yaml, .png
+
+
