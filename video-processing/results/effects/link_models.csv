@@ -1,0 +1,3 @@
+model,fit_on,n,auc_in_sample,b_intercept,b_offline_end_cm,b_task_slide_path,b_task_stack2,b_task_bowl_drop,b_path_ratio,b_start_radius_m
+end error + task,all singles + L0,388,0.9208,2.6964,-0.4712,-3.0323,-0.9823,2.9651,,
+with path ratio + radius,all singles + L0,312,0.9702,8.4815,-0.6255,-8.6338,-6.8943,-2.063,-0.0508,2.9879

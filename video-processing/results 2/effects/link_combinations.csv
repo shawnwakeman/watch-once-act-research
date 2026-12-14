@@ -1,0 +1,17 @@
+combination,task,trials,perception_failures,expected_successes,observed_successes,offline_end_cm
+occ25+shake2+res160+crf35_td,bowl_drop,3,0,2.2484,3,9.6887
+occ25+shake2+res160+crf35_td,pick_place,3,0,2.5789,3,1.8762
+occ25+shake2+res160+crf35_td,slide_path,3,0,0.9862,0,0.802
+occ25+shake2+res160+crf35_td,stack2,3,3,0.0,0,
+occ25+shake2_td,bowl_drop,3,0,2.9853,3,0.739
+occ25+shake2_td,pick_place,3,0,2.6026,3,1.734
+occ25+shake2_td,slide_path,3,0,0.9456,1,0.9337
+occ25+shake2_td,stack2,3,0,2.1593,1,1.6357
+shake2+crf35_td,bowl_drop,3,0,2.9856,3,0.7012
+shake2+crf35_td,pick_place,3,0,2.6388,3,1.502
+shake2+crf35_td,slide_path,3,0,0.8054,1,1.4142
+shake2+crf35_td,stack2,3,0,1.9881,1,2.2044
+shake2+res160_td,bowl_drop,3,0,2.9765,3,1.7407
+shake2+res160_td,pick_place,3,0,2.6045,3,1.7222
+shake2+res160_td,slide_path,3,0,0.8522,0,1.2486
+shake2+res160_td,stack2,3,3,0.0,0,

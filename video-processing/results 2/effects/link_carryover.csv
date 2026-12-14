@@ -1,0 +1,5 @@
+task,n,slope,intercept_cm
+pick_place,98,0.9039,0.0564
+slide_path,62,2.3598,0.2616
+stack2,75,1.0423,-0.0429
+bowl_drop,107,0.9599,0.3632

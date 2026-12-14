@@ -1,0 +1,81 @@
+variant,arm,kind,task,trials,successes,rate,ci_low,ci_high,obj_successes,obj_rate,obj_ci_low,obj_ci_high
+all,L0,L0,all,40,39,0.975,0.8712,0.9956,40,1.0,0.9124,1.0
+all,L0,L0,bowl_drop,10,10,1.0,0.7225,1.0,10,1.0,0.7225,1.0
+all,L0,L0,pick_place,10,10,1.0,0.7225,1.0,10,1.0,0.7225,1.0
+all,L0,L0,slide_path,10,9,0.9,0.5958,0.9821,10,1.0,0.7225,1.0
+all,L0,L0,stack2,10,10,1.0,0.7225,1.0,10,1.0,0.7225,1.0
+all,est,single,all,192,63,0.3281,0.2656,0.3973,53,0.276,0.2177,0.3432
+all,est,single,bowl_drop,48,5,0.1042,0.0453,0.2217,5,0.1042,0.0453,0.2217
+all,est,single,pick_place,48,34,0.7083,0.5682,0.8176,29,0.6042,0.4631,0.7298
+all,est,single,slide_path,48,7,0.1458,0.0725,0.2717,2,0.0417,0.0115,0.1398
+all,est,single,stack2,48,17,0.3542,0.2343,0.4956,17,0.3542,0.2343,0.4956
+all,real,combo,all,48,28,0.5833,0.4428,0.7115,26,0.5417,0.4029,0.6742
+all,real,combo,bowl_drop,12,12,1.0,0.7575,1.0,12,1.0,0.7575,1.0
+all,real,combo,pick_place,12,12,1.0,0.7575,1.0,12,1.0,0.7575,1.0
+all,real,combo,slide_path,12,2,0.1667,0.047,0.448,0,0.0,0.0,0.2425
+all,real,combo,stack2,12,2,0.1667,0.047,0.448,2,0.1667,0.047,0.448
+all,real,single,all,168,121,0.7202,0.648,0.7826,119,0.7083,0.6356,0.7718
+all,real,single,bowl_drop,42,41,0.9762,0.8768,0.9958,41,0.9762,0.8768,0.9958
+all,real,single,pick_place,42,42,1.0,0.9162,1.0,41,0.9762,0.8768,0.9958
+all,real,single,slide_path,42,16,0.381,0.25,0.5319,15,0.3571,0.2299,0.5083
+all,real,single,stack2,42,22,0.5238,0.3772,0.6664,22,0.5238,0.3772,0.6664
+without off-spot starts,L0,L0,all,34,33,0.9706,0.8508,0.9948,34,1.0,0.8985,1.0
+without off-spot starts,L0,L0,bowl_drop,10,10,1.0,0.7225,1.0,10,1.0,0.7225,1.0
+without off-spot starts,L0,L0,pick_place,10,10,1.0,0.7225,1.0,10,1.0,0.7225,1.0
+without off-spot starts,L0,L0,slide_path,10,9,0.9,0.5958,0.9821,10,1.0,0.7225,1.0
+without off-spot starts,L0,L0,stack2,4,4,1.0,0.5101,1.0,4,1.0,0.5101,1.0
+without off-spot starts,est,single,all,192,63,0.3281,0.2656,0.3973,53,0.276,0.2177,0.3432
+without off-spot starts,est,single,bowl_drop,48,5,0.1042,0.0453,0.2217,5,0.1042,0.0453,0.2217
+without off-spot starts,est,single,pick_place,48,34,0.7083,0.5682,0.8176,29,0.6042,0.4631,0.7298
+without off-spot starts,est,single,slide_path,48,7,0.1458,0.0725,0.2717,2,0.0417,0.0115,0.1398
+without off-spot starts,est,single,stack2,48,17,0.3542,0.2343,0.4956,17,0.3542,0.2343,0.4956
+without off-spot starts,real,combo,all,48,28,0.5833,0.4428,0.7115,26,0.5417,0.4029,0.6742
+without off-spot starts,real,combo,bowl_drop,12,12,1.0,0.7575,1.0,12,1.0,0.7575,1.0
+without off-spot starts,real,combo,pick_place,12,12,1.0,0.7575,1.0,12,1.0,0.7575,1.0
+without off-spot starts,real,combo,slide_path,12,2,0.1667,0.047,0.448,0,0.0,0.0,0.2425
+without off-spot starts,real,combo,stack2,12,2,0.1667,0.047,0.448,2,0.1667,0.047,0.448
+without off-spot starts,real,single,all,168,121,0.7202,0.648,0.7826,119,0.7083,0.6356,0.7718
+without off-spot starts,real,single,bowl_drop,42,41,0.9762,0.8768,0.9958,41,0.9762,0.8768,0.9958
+without off-spot starts,real,single,pick_place,42,42,1.0,0.9162,1.0,41,0.9762,0.8768,0.9958
+without off-spot starts,real,single,slide_path,42,16,0.381,0.25,0.5319,15,0.3571,0.2299,0.5083
+without off-spot starts,real,single,stack2,42,22,0.5238,0.3772,0.6664,22,0.5238,0.3772,0.6664
+without slide_path spot 5,L0,L0,all,38,38,1.0,0.9082,1.0,38,1.0,0.9082,1.0
+without slide_path spot 5,L0,L0,bowl_drop,10,10,1.0,0.7225,1.0,10,1.0,0.7225,1.0
+without slide_path spot 5,L0,L0,pick_place,10,10,1.0,0.7225,1.0,10,1.0,0.7225,1.0
+without slide_path spot 5,L0,L0,slide_path,8,8,1.0,0.6756,1.0,8,1.0,0.6756,1.0
+without slide_path spot 5,L0,L0,stack2,10,10,1.0,0.7225,1.0,10,1.0,0.7225,1.0
+without slide_path spot 5,est,single,all,176,57,0.3239,0.2591,0.3961,52,0.2955,0.233,0.3666
+without slide_path spot 5,est,single,bowl_drop,48,5,0.1042,0.0453,0.2217,5,0.1042,0.0453,0.2217
+without slide_path spot 5,est,single,pick_place,48,34,0.7083,0.5682,0.8176,29,0.6042,0.4631,0.7298
+without slide_path spot 5,est,single,slide_path,32,1,0.0312,0.0055,0.1574,1,0.0312,0.0055,0.1574
+without slide_path spot 5,est,single,stack2,48,17,0.3542,0.2343,0.4956,17,0.3542,0.2343,0.4956
+without slide_path spot 5,real,combo,all,44,26,0.5909,0.4441,0.7231,26,0.5909,0.4441,0.7231
+without slide_path spot 5,real,combo,bowl_drop,12,12,1.0,0.7575,1.0,12,1.0,0.7575,1.0
+without slide_path spot 5,real,combo,pick_place,12,12,1.0,0.7575,1.0,12,1.0,0.7575,1.0
+without slide_path spot 5,real,combo,slide_path,8,0,0.0,0.0,0.3244,0,0.0,0.0,0.3244
+without slide_path spot 5,real,combo,stack2,12,2,0.1667,0.047,0.448,2,0.1667,0.047,0.448
+without slide_path spot 5,real,single,all,154,120,0.7792,0.7074,0.8375,118,0.7662,0.6934,0.8261
+without slide_path spot 5,real,single,bowl_drop,42,41,0.9762,0.8768,0.9958,41,0.9762,0.8768,0.9958
+without slide_path spot 5,real,single,pick_place,42,42,1.0,0.9162,1.0,41,0.9762,0.8768,0.9958
+without slide_path spot 5,real,single,slide_path,28,15,0.5357,0.3581,0.7047,14,0.5,0.3263,0.6737
+without slide_path spot 5,real,single,stack2,42,22,0.5238,0.3772,0.6664,22,0.5238,0.3772,0.6664
+without either,L0,L0,all,32,32,1.0,0.8928,1.0,32,1.0,0.8928,1.0
+without either,L0,L0,bowl_drop,10,10,1.0,0.7225,1.0,10,1.0,0.7225,1.0
+without either,L0,L0,pick_place,10,10,1.0,0.7225,1.0,10,1.0,0.7225,1.0
+without either,L0,L0,slide_path,8,8,1.0,0.6756,1.0,8,1.0,0.6756,1.0
+without either,L0,L0,stack2,4,4,1.0,0.5101,1.0,4,1.0,0.5101,1.0
+without either,est,single,all,176,57,0.3239,0.2591,0.3961,52,0.2955,0.233,0.3666
+without either,est,single,bowl_drop,48,5,0.1042,0.0453,0.2217,5,0.1042,0.0453,0.2217
+without either,est,single,pick_place,48,34,0.7083,0.5682,0.8176,29,0.6042,0.4631,0.7298
+without either,est,single,slide_path,32,1,0.0312,0.0055,0.1574,1,0.0312,0.0055,0.1574
+without either,est,single,stack2,48,17,0.3542,0.2343,0.4956,17,0.3542,0.2343,0.4956
+without either,real,combo,all,44,26,0.5909,0.4441,0.7231,26,0.5909,0.4441,0.7231
+without either,real,combo,bowl_drop,12,12,1.0,0.7575,1.0,12,1.0,0.7575,1.0
+without either,real,combo,pick_place,12,12,1.0,0.7575,1.0,12,1.0,0.7575,1.0
+without either,real,combo,slide_path,8,0,0.0,0.0,0.3244,0,0.0,0.0,0.3244
+without either,real,combo,stack2,12,2,0.1667,0.047,0.448,2,0.1667,0.047,0.448
+without either,real,single,all,154,120,0.7792,0.7074,0.8375,118,0.7662,0.6934,0.8261
+without either,real,single,bowl_drop,42,41,0.9762,0.8768,0.9958,41,0.9762,0.8768,0.9958
+without either,real,single,pick_place,42,42,1.0,0.9162,1.0,41,0.9762,0.8768,0.9958
+without either,real,single,slide_path,28,15,0.5357,0.3581,0.7047,14,0.5,0.3263,0.6737
+without either,real,single,stack2,42,22,0.5238,0.3772,0.6664,22,0.5238,0.3772,0.6664

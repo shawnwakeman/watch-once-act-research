@@ -1,0 +1,39 @@
+group,score,pairs,both_ok,est_ok_real_fail,est_fail_real_ok,both_fail,est_rate,real_rate,mcnemar_p
+all,hand,168,47,5,74,42,0.3095,0.7202,0.0
+all,objective,168,42,0,77,49,0.25,0.7083,0.0
+task pick_place,hand,42,29,0,13,0,0.6905,1.0,0.0002
+task pick_place,objective,42,24,0,17,1,0.5714,0.9762,0.0
+task slide_path,hand,42,0,5,16,21,0.119,0.381,0.0266
+task slide_path,objective,42,0,0,15,27,0.0,0.3571,0.0001
+task stack2,hand,42,13,0,9,20,0.3095,0.5238,0.0039
+task stack2,objective,42,13,0,9,20,0.3095,0.5238,0.0039
+task bowl_drop,hand,42,5,0,36,1,0.119,0.9762,0.0
+task bowl_drop,objective,42,5,0,36,1,0.119,0.9762,0.0
+version phone,hand,12,8,0,2,2,0.6667,0.8333,0.5
+version phone,objective,12,8,0,2,2,0.6667,0.8333,0.5
+version shake1,hand,12,2,0,8,2,0.1667,0.8333,0.0078
+version shake1,objective,12,2,0,7,3,0.1667,0.75,0.0156
+version shake2,hand,12,2,0,6,4,0.1667,0.6667,0.0312
+version shake2,objective,12,1,0,7,4,0.0833,0.6667,0.0156
+version shake3,hand,12,2,1,4,5,0.25,0.5,0.375
+version shake3,objective,12,0,0,5,7,0.0,0.4167,0.0625
+version ipad,hand,12,9,1,1,1,0.8333,0.8333,1.0
+version ipad,objective,12,8,0,2,2,0.6667,0.8333,0.5
+version res320,hand,12,2,0,6,4,0.1667,0.6667,0.0312
+version res320,objective,12,2,0,6,4,0.1667,0.6667,0.0312
+version res160,hand,12,2,0,6,4,0.1667,0.6667,0.0312
+version res160,objective,12,2,0,6,4,0.1667,0.6667,0.0312
+version res80,hand,12,1,1,5,5,0.1667,0.5,0.2188
+version res80,objective,12,0,0,6,6,0.0,0.5,0.0312
+version crf28,hand,12,4,0,7,1,0.3333,0.9167,0.0156
+version crf28,objective,12,4,0,7,1,0.3333,0.9167,0.0156
+version crf35,hand,12,2,0,5,5,0.1667,0.5833,0.0625
+version crf35,objective,12,2,0,5,5,0.1667,0.5833,0.0625
+version crf45,hand,12,2,1,5,4,0.25,0.5833,0.2188
+version crf45,objective,12,2,0,5,5,0.1667,0.5833,0.0625
+version occ10,hand,12,4,0,7,1,0.3333,0.9167,0.0156
+version occ10,objective,12,4,0,7,1,0.3333,0.9167,0.0156
+version occ25,hand,12,3,0,6,3,0.25,0.75,0.0312
+version occ25,objective,12,3,0,6,3,0.25,0.75,0.0312
+version occ40,hand,12,4,1,6,1,0.4167,0.8333,0.125
+version occ40,objective,12,4,0,6,2,0.3333,0.8333,0.0312

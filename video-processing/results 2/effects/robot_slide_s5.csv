@@ -1,0 +1,6 @@
+arm,kind,trials,successes,rate,ci_low,ci_high,codes
+L0,L0,2,1,0.5,0.0945,0.9055,OK:1 P:1
+L0,anchor,2,0,0.0,0.0,0.6576,S:2
+est,single,16,6,0.375,0.1848,0.6136,S:10 OK:6
+real,single,14,1,0.0714,0.0127,0.3147,S:13 OK:1
+real,combo,4,2,0.5,0.15,0.85,OK:2 S:2

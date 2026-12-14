@@ -1,0 +1,11 @@
+points,model,n,uniform_scale,sideways_scale,residual_rms_cm,leave_one_out_uniform,leave_one_out_sideways
+touch points (touch_points_2026-11-09_1855.yaml),rigid,8,1.0,1.0,0.6196,,
+touch points (touch_points_2026-11-09_1855.yaml),similarity,8,1.0282,1.0,0.4916,,
+touch points (touch_points_2026-11-09_1855.yaml),uniform + sideways (free),8,1.002,1.044,0.4088,0.994-1.016,1.033-1.051
+touch points (touch_points_2026-11-09_1855.yaml),sideways only = 557/525 (focal length),8,1.0,1.061,0.4364,,
+touch points (touch_points_2026-11-09_1855.yaml),"uniform only, free (depth scale)",8,1.028,1.0,0.4916,,
+hand-eye (Xtion reading vs arm),rigid,12,1.0,1.0,0.8707,,
+hand-eye (Xtion reading vs arm),similarity,12,1.0666,1.0,0.4918,,
+hand-eye (Xtion reading vs arm),uniform + sideways (free),12,1.0115,1.0765,0.3948,1.003-1.022,1.055-1.085
+hand-eye (Xtion reading vs arm),sideways only = 557/525 (focal length),12,1.0,1.061,0.4717,,
+hand-eye (Xtion reading vs arm),"uniform only, free (depth scale)",12,1.0665,1.0,0.4918,,
